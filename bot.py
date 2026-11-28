@@ -1229,7 +1229,6 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
                 await set_setting("upi_id", text)
                 await msg.reply_text(f"🏦 UPI ID set to: `{text}`", parse_mode=ParseMode.MARKDOWN, reply_markup=admin_reply_keyboard())
             return
-
         if state == "awaiting_force_join":
             cleaned = "" if text.lower() in ("none", "off", "clear") else text
                 await set_setting("force_channels", cleaned)
