@@ -740,7 +740,7 @@ async def action_refer(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         parse_mode=ParseMode.MARKDOWN,
         reply_markup=main_reply_keyboard(user.id),
     )
-  async def action_buy_points_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def action_buy_points_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     user = update.effective_user
     if not user or not update.message:
         return
