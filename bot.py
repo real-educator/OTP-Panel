@@ -1207,20 +1207,33 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
                 f"📢 Broadcast done: *{sent}* sent, *{failed}* failed.",
                 parse_mode=ParseMode.MARKDOWN,
                 reply_markup=admin_reply_keyboard(),
-                )
+            )  
+            return
+
+        if state == "awaiting_rates":
+            parts = text.split()
+            if len(parts) == 3:
+                await set_setting("per_otp_points", parts[0])
+                await set_setting("per_refer_points", parts[1])
+                await set_setting("point_price_inr", parts[2])
+                await msg.reply_text(
+                    f"⚙️ Updated: OTP = *{parts[0]}* pts | Refer = *{parts[1]}* pts | Price = *₹{parts[2]}*.",
+                    parse_mode=ParseMode.MARKDOWN,
+                    reply_markup=admin_reply_keyboard(),
+                    
             else:
                 await msg.reply_text("⚠️ Format: `<per_otp_points> <per_refer_points> <price_inr>`", parse_mode=ParseMode.MARKDOWN, reply_markup=admin_reply_keyboard())
             return
 
         if state == "awaiting_upi":
-            await set_setting("upi_id", text)
-            await msg.reply_text(f"🏦 UPI ID set to: `{text}`", parse_mode=ParseMode.MARKDOWN, reply_markup=admin_reply_keyboard())
+                await set_setting("upi_id", text)
+                await msg.reply_text(f"🏦 UPI ID set to: `{text}`", parse_mode=ParseMode.MARKDOWN, reply_markup=admin_reply_keyboard())
             return
 
         if state == "awaiting_force_join":
             cleaned = "" if text.lower() in ("none", "off", "clear") else text
-            await set_setting("force_channels", cleaned)
-            await msg.reply_text(
+                await set_setting("force_channels", cleaned)
+                await msg.reply_text(
                 f"🔗 Force Join updated: `{cleaned or 'Disabled'}`",
                 parse_mode=ParseMode.MARKDOWN,
                 reply_markup=admin_reply_keyboard(),
